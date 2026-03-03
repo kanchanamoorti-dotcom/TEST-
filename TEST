@@ -1,0 +1,53 @@
+package selepractice;
+
+import java.io.File;
+import java.io.IOException;
+
+import org.apache.commons.io.FileUtils;
+import org.openqa.selenium.By;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class MiniProject {
+	static WebDriver driver;
+	public static void takeScreenshot(String fileName)throws IOException{
+		String path="C:\\Users\\KANCHANA\\eclipse-workspace\\my-project\\ScreenShot";
+		TakesScreenshot ts=(TakesScreenshot) driver;
+		File temp=ts.getScreenshotAs(OutputType.FILE);
+		File dest=new File(path+fileName+".png");
+		FileUtils.copyFile(temp, dest);
+	}
+
+	public static void main(String[] args) throws IOException {
+		// TODO Auto-generated method stub
+		WebElement homeLinkDogs,product,addcart,checkout;
+        String url="https://petstore.octoperf.com/actions/Catalog.action";
+        String HomeLinkDogs= "(//a[contains(@href,'DOGS')])[2]"; 
+        String productLink="//a[text()='K9-BD-01']";
+        String addtocart ="//a[contains(@href,'EST-6') and @class='Button']";
+        String checkoutButton="//a[contains(@href,'newOrderForm')]";
+        driver= new ChromeDriver();
+        driver.get(url);
+        homeLinkDogs=driver.findElement(By.xpath(HomeLinkDogs));
+        takeScreenshot("HomeLinkDogs");
+        homeLinkDogs.click();
+        product=driver.findElement(By.xpath(productLink));
+        takeScreenshot("productLink");
+        product.click();
+        addcart=driver.findElement(By.xpath(addtocart));
+        takeScreenshot("addtocart");
+        addcart.click();
+        checkout=driver.findElement(By.xpath(checkoutButton));
+        takeScreenshot("checkoutButton");
+        checkout.click();
+        driver.close();
+        
+        
+       
+        
+	}
+
+}
